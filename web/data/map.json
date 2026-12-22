@@ -24,14 +24,14 @@
   },
   {
     "country": "Nigeria",
-    "incident_count": 22,
-    "total_severity": 258,
-    "max_severity": 24,
+    "incident_count": 24,
+    "total_severity": 314,
+    "max_severity": 36,
     "risk_level": "critical",
     "tags": {
-      "killing": 15,
-      "arrest": 3,
-      "extremism": 10
+      "killing": 17,
+      "extremism": 11,
+      "arrest": 3
     }
   },
   {
@@ -47,23 +47,23 @@
   },
   {
     "country": "Sudan",
-    "incident_count": 8,
-    "total_severity": 94,
+    "incident_count": 10,
+    "total_severity": 104,
     "max_severity": 20,
     "risk_level": "critical",
     "tags": {
-      "killing": 8,
+      "killing": 9,
       "arrest": 1
     }
   },
   {
     "country": "Pakistan",
-    "incident_count": 8,
-    "total_severity": 70,
+    "incident_count": 10,
+    "total_severity": 80,
     "max_severity": 20,
     "risk_level": "critical",
     "tags": {
-      "killing": 4,
+      "killing": 5,
       "arrest": 4
     }
   },
@@ -99,5 +99,41 @@
     "tags": {
       "killing": 1
     }
+  },
+  {
+    "country": "Kazakhstan",
+    "incident_count": 2,
+    "total_severity": 4,
+    "max_severity": 4,
+    "risk_level": "low",
+    "tags": {
+      "arrest": 1
+    }
+  },
+  {
+    "country": "Russia",
+    "incident_count": 2,
+    "total_severity": 4,
+    "max_severity": 4,
+    "risk_level": "low",
+    "tags": {
+      "arrest": 1
+    }
+  },
+  {
+    "country": "Indonesia",
+    "incident_count": 2,
+    "total_severity": 0,
+    "max_severity": 0,
+    "risk_level": "none",
+    "tags": {}
+  },
+  {
+    "country": "Uganda",
+    "incident_count": 1,
+    "total_severity": 0,
+    "max_severity": 0,
+    "risk_level": "none",
+    "tags": {}
   }
 ]

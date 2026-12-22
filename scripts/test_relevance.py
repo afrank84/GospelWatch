@@ -35,3 +35,29 @@ class ReviewTests(unittest.TestCase):
         reports = []
         collect.process_feed({"name": "ICC"}, reports)
         self.assertEqual([r["title"] for r in reports], titles[2:])
+
+
+class AdditionalFeedTests(unittest.TestCase):
+    @patch("collect.feedparser.parse")
+    def test_feed_locations_and_repeat_runs(self, parse):
+        sources = {s["name"]: s for s in collect.load_yaml(collect.SOURCES_FILE)["sources"]}
+        reports = []
+        for name, url, title, lead, country in [
+            ("Morning Star News", "https://morningstarnews.org/feed/",
+             "Sudanese Christian mother attacked in Uganda",
+             "<p>JUBA, South Sudan – A woman was attacked.</p>", "Uganda"),
+            ("Forum 18", "https://www.forum18.org/syndication/forum18.xml",
+             "RUSSIA: Pastor jailed for opposition to war in Ukraine",
+             "A Moscow court sentenced a pastor.", "Russia"),
+        ]:
+            source = sources[name]
+            self.assertEqual(source["type"], "rss")
+            self.assertTrue(source["enabled"])
+            self.assertEqual(source["url"], url)
+            entry = SimpleNamespace(title=title, summary=lead, link=url + "/story")
+            parse.return_value = SimpleNamespace(entries=[entry])
+            for _ in range(2):
+                collect.process_feed(source, reports)
+            self.assertEqual(reports[-1]["source"], name)
+            self.assertEqual(reports[-1]["country"], country)
+        self.assertEqual(len(reports), 2)
