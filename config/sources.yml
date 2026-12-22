@@ -13,3 +13,13 @@ sources:
     type: html
     url: https://chinaaid.org/latest-news/
     enabled: true
+
+  - name: Morning Star News
+    type: rss
+    url: https://morningstarnews.org/feed/
+    enabled: true
+
+  - name: Forum 18
+    type: rss
+    url: https://www.forum18.org/syndication/forum18.xml
+    enabled: true

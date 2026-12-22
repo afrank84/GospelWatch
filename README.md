@@ -232,3 +232,12 @@ article text, so only link and headline exclusions apply retroactively.
 Dated snapshots preserve what was recorded at the time.
 
 Run tests with `python -m unittest discover -s scripts -p 'test_*.py'`.
+
+### Additional weekly RSS sources
+
+- [Morning Star News](https://morningstarnews.org/feed/) covers attacks and legal cases affecting Christians.
+- [Forum 18](https://www.forum18.org/syndication/forum18.xml) covers religious freedom in Europe and Central Asia.
+
+Both use the existing relevance filter. Country detection takes the first recognized
+whole country name in the headline, then checks the summary. Unrecognized places
+still appear as Unknown. Duplicate URLs are skipped across runs.

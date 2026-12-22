@@ -1,4 +1,5 @@
 import os
+import re
 from typing import Any
 
 import yaml
@@ -23,26 +24,19 @@ def load_keywords() -> list[dict[str, Any]]:
 
 
 def detect_country(text: str) -> str:
-    countries: list[str] = [
-        "Nigeria",
-        "China",
-        "India",
-        "Iran",
-        "Pakistan",
-        "North Korea",
-        "Sudan",
-        "Mozambique",
-        "Kenya",
-        "Congo"
-    ]
+    # Prefer the headline to a reporter's dateline. Match whole names in
+    # reading order so "Sudanese" doesn't mask "Uganda" or "South Sudan".
+    match = COUNTRY.search(text)
+    return match.group().title() if match else "Unknown"
 
-    text_lower: str = text.lower()
 
-    for country in countries:
-        if country.lower() in text_lower:
-            return country
-
-    return "Unknown"
+COUNTRIES = (
+    "Nigeria", "China", "India", "Iran", "Pakistan", "North Korea",
+    "South Sudan", "Sudan", "Mozambique", "Kenya", "Congo", "Indonesia",
+    "Uganda", "Kazakhstan", "Russia", "Ukraine", "Belarus", "Kyrgyzstan",
+    "Armenia", "Uzbekistan", "Turkmenistan", "Tajikistan", "Azerbaijan",
+)
+COUNTRY = re.compile(r"\b(?:" + "|".join(map(re.escape, COUNTRIES)) + r")\b", re.I)
 
 
 def parse_article(text: str) -> dict[str, Any]:
