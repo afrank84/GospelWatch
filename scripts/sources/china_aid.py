@@ -5,6 +5,7 @@ from typing import Any
 from urllib.parse import urljoin
 
 from parse import parse_article
+from relevance import article_link, relevant
 
 
 BASE_URL: str = "https://chinaaid.org/latest-news/"
@@ -71,16 +72,6 @@ def collect_china_aid() -> list[dict[str, Any]]:
 		if len(title) < 20:
 			continue
 
-		lower_title: str = title.lower()
-
-		if (
-			"share on facebook" in lower_title
-			or "share on x" in lower_title
-			or "back to uncensored news" in lower_title
-			or "opens in new window" in lower_title
-		):
-			continue
-
 		full_url: str = urljoin(
 			BASE_URL,
 			href
@@ -91,11 +82,7 @@ def collect_china_aid() -> list[dict[str, Any]]:
 
 		seen_urls.add(full_url)
 
-		if (
-			"/tag/" in full_url
-			or "/category/" in full_url
-			or "#" in full_url
-		):
+		if not article_link(full_url, title):
 			continue
 
 		article_text: str = ""
@@ -120,20 +107,13 @@ def collect_china_aid() -> list[dict[str, Any]]:
 				"html.parser"
 			)
 
-			paragraphs: list[Any] = (
-				article_soup.select(
-					"article p"
-				)
-			)
-
-			if len(paragraphs) == 0:
-				paragraphs = article_soup.select(
-					"p"
-				)
+			paragraphs = article_soup.select(
+				".entry-content p, .elementor-widget-theme-post-content p"
+			) or article_soup.select("article p")
 
 			article_text = " ".join(
 				p.get_text(
-					strip=True
+					" ", strip=True
 				)
 				for p in paragraphs
 			)
@@ -148,6 +128,9 @@ def collect_china_aid() -> list[dict[str, Any]]:
 				f"[ERROR] Article request failed: "
 				f"{error}"
 			)
+
+		if not relevant(title, article_text):
+			continue
 
 		combined_text: str = (
 			title + "\n" + article_text

@@ -7,6 +7,7 @@ BASE_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 INCIDENTS_FILE: str = os.path.join(
     BASE_DIR,
+    "web",
     "data",
     "incidents.json"
 )

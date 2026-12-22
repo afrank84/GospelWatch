@@ -179,13 +179,13 @@ python scripts/generate_map.py
 
 # GitHub Actions
 
-The collection pipeline is designed to run on a schedule using GitHub Actions.
+GitHub Actions collects reports every Monday at 00:00 UTC. Manual runs remain available.
 
-Example schedule:
+Collection schedule:
 
 ```yaml
 schedule:
-  - cron: "0 * * * *"
+  - cron: "0 0 * * 1"
 ```
 
 ---
@@ -217,3 +217,18 @@ Users should verify critical information through multiple sources whenever possi
 # License
 
 MIT
+
+## Incident review
+
+New reports need evidence of both a faith connection and hostility or a case
+update in the headline and first 600 characters of the available lead. At least
+one signal must appear in the headline. Generic HTML listings use headlines
+alone. See scripts/relevance.py for the rules. Severity is a separate measure.
+
+The collector skips navigation, social sharing and promotional links.
+Add reviewed exclusions to config/exclusions.yml by reason, using the hostname
+and path without a trailing slash or query string. Existing records often lack
+article text, so only link and headline exclusions apply retroactively.
+Dated snapshots preserve what was recorded at the time.
+
+Run tests with `python -m unittest discover -s scripts -p 'test_*.py'`.

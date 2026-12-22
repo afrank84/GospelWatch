@@ -10,6 +10,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from parse import parse_article
+from relevance import article_link, relevant
 from sources.china_aid import collect_china_aid
 
 
@@ -165,25 +166,15 @@ def process_feed(
 			entry
 		)
 
-		if (
-			int(incident["severity"]) <= 0
-			and len(incident["tags"]) == 0
-		):
+		if not article_link(link, title) or not relevant(title, incident["summary"]):
 			print("[SKIP RSS] Non-incident article")
-			continue
-
-		if (
-			int(incident["severity"]) <= 0
-			and len(incident["tags"]) == 0
-		):
-			print("[SKIP HTML] Non-incident article")
 			continue
 
 		incidents.append(incident)
 
 		added_count += 1
 
-		print(f"[ADD HTML] {title}")
+		print(f"[ADD RSS] {title}")
 
 	print(
 		f"[DONE RSS] {source_name}: "
@@ -286,11 +277,7 @@ def process_html_source(
 		):
 			continue
 
-		if (
-			"/tag/" in full_url
-			or "/category/" in full_url
-			or "#" in full_url
-		):
+		if not article_link(full_url, title) or not relevant(title):
 			continue
 
 		combined_text: str = title
@@ -411,9 +398,10 @@ def main() -> None:
 			f"{source_type}"
 		)
 
-	incidents = sort_incidents(
-		incidents
-	)
+	# Historical records may lack the article body. Only apply known exclusions.
+	incidents = sort_incidents([
+		item for item in incidents if article_link(item["url"], item["title"])
+	])
 
 	save_incidents(
 		incidents
