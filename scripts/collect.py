@@ -9,6 +9,7 @@ import requests
 import yaml
 from bs4 import BeautifulSoup
 
+from images import fetch_image, rss_image
 from parse import parse_article
 from relevance import article_link, relevant
 from sources.china_aid import collect_china_aid
@@ -170,6 +171,7 @@ def process_feed(
 			print("[SKIP RSS] Non-incident article")
 			continue
 
+		incident["image_url"] = rss_image(entry) or fetch_image(link)
 		incidents.append(incident)
 
 		added_count += 1
@@ -303,6 +305,7 @@ def process_html_source(
 			).isoformat()
 		}
 
+		incident["image_url"] = fetch_image(full_url)
 		incidents.append(incident)
 
 		added_count += 1

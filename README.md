@@ -241,3 +241,15 @@ Run tests with `python -m unittest discover -s scripts -p 'test_*.py'`.
 Both use the existing relevance filter. Country detection takes the first recognized
 whole country name in the headline, then checks the summary. Unrecognized places
 still appear as Unknown. Duplicate URLs are skipped across runs.
+
+### Feed thumbnails
+
+The collector stores an optional HTTPS image_url on each new report. It checks
+RSS media and enclosures first, then publisher Open Graph and featured images.
+For ICC, an exact article URL match in the publisher's image sitemap is also
+available. Only images from the corresponding publisher are accepted. No image
+files are committed. Publishers may reuse illustrative images across stories.
+
+Cards load images lazily and link to the original report. Missing, blocked or
+tiny images fall back to a FlagCDN flag and country label. Unknown locations
+use the GospelWatch wordmark. Image requests go directly to the external host.

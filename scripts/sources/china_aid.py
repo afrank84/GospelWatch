@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from typing import Any
 from urllib.parse import urljoin
 
+from images import article_image
 from parse import parse_article
 from relevance import article_link, relevant
 
@@ -86,6 +87,7 @@ def collect_china_aid() -> list[dict[str, Any]]:
 			continue
 
 		article_text: str = ""
+		image_url = None
 
 		print(f"[FETCH ARTICLE] {full_url}")
 
@@ -107,6 +109,7 @@ def collect_china_aid() -> list[dict[str, Any]]:
 				"html.parser"
 			)
 
+			image_url = article_image(full_url, article_soup)
 			paragraphs = article_soup.select(
 				".entry-content p, .elementor-widget-theme-post-content p"
 			) or article_soup.select("article p")
@@ -147,6 +150,7 @@ def collect_china_aid() -> list[dict[str, Any]]:
 			"summary": "",
 			"source": "ChinaAid",
 			"url": full_url,
+			"image_url": image_url,
 			"published": "",
 			"country": "China",
 			"severity": parsed_data["severity"],

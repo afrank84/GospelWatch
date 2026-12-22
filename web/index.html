@@ -292,6 +292,7 @@
 		}
 
 		.incident-card {
+			min-width: 0;
 			background: linear-gradient(to bottom,
 					var(--panel-light),
 					var(--panel));
@@ -307,6 +308,48 @@
 			transition:
 				transform 0.18s ease,
 				border-color 0.18s ease;
+		}
+
+		.incident-thumbnail {
+			display: grid;
+			position: relative;
+			place-items: center;
+			aspect-ratio: 16 / 9;
+			margin: -22px -22px 20px;
+			border-radius: var(--radius) var(--radius) 0 0;
+			overflow: hidden;
+			color: var(--text);
+			text-decoration: none;
+			font-weight: 700;
+			font-size: 1.45rem;
+			background:
+				repeating-radial-gradient(circle at 15% 120%, transparent 0 22px, #94d7ff18 23px 24px),
+				linear-gradient(135deg, #22506a, #17243e 70%);
+		}
+
+		.incident-thumbnail span {
+			text-align: center;
+		}
+
+		.incident-thumbnail span img {
+			display: block;
+			width: clamp(64px, 9vw, 110px);
+			max-height: 10vh;
+			object-fit: contain;
+			margin: 0 auto 12px;
+		}
+
+		.incident-thumbnail > img {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			opacity: 0;
+		}
+
+		.incident-thumbnail img.loaded {
+			opacity: 1;
 		}
 
 		.incident-card:hover {
@@ -325,6 +368,8 @@
 		}
 
 		.incident-title {
+			min-width: 0;
+			overflow-wrap: anywhere;
 			font-size: 1.15rem;
 			font-weight: 700;
 			line-height: 1.5;

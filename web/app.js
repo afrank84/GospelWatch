@@ -270,6 +270,64 @@ function renderIncidents(incidents) {
 }
 
 
+const flagCodes = {
+	China: "cn", Nigeria: "ng", India: "in", Iran: "ir", Pakistan: "pk",
+	"North Korea": "kp", Sudan: "sd", "South Sudan": "ss", Mozambique: "mz",
+	Kenya: "ke", Indonesia: "id", Uganda: "ug", Kazakhstan: "kz", Russia: "ru",
+	Ukraine: "ua", Belarus: "by", Kyrgyzstan: "kg", Armenia: "am", Uzbekistan: "uz",
+	Turkmenistan: "tm", Tajikistan: "tj", Azerbaijan: "az"
+};
+
+function incidentThumbnail(incident) {
+	const link = document.createElement("a");
+	link.className = "incident-thumbnail";
+	link.href = incident.url;
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+	link.setAttribute("aria-label", "Read " + incident.title + " at " + incident.source);
+
+	function showFlag() {
+		const country = incident.country;
+		const label = document.createElement("span");
+		label.textContent = country && country !== "Unknown" ? country : "GospelWatch";
+		link.replaceChildren(label);
+		let code = flagCodes[country];
+		if (country === "Congo" && /\bDRC\b|Democratic Republic of (?:the )?Congo/i.test(
+			incident.title + " " + incident.summary
+		)) code = "cd";
+		if (!code) return;
+		const flag = new Image();
+		flag.alt = "";
+		flag.loading = "lazy";
+		flag.referrerPolicy = "no-referrer";
+		flag.onerror = () => flag.remove();
+		flag.src = "https://flagcdn.com/w160/" + code + ".png";
+		label.prepend(flag);
+	}
+
+	if (incident.image_url?.startsWith("https://")) {
+		const photo = new Image();
+		photo.alt = "";
+		photo.loading = "lazy";
+		photo.decoding = "async";
+		photo.referrerPolicy = "no-referrer";
+		photo.onload = () => {
+			if (photo.naturalWidth < 100 || photo.naturalHeight < 100) {
+				showFlag();
+				return;
+			}
+			photo.classList.add("loaded");
+		};
+		photo.onerror = showFlag;
+		link.append(photo);
+		photo.src = incident.image_url;
+	} else {
+		showFlag();
+	}
+	return link;
+}
+
+
 function createIncidentCard(
 	incident
 ) {
@@ -386,6 +444,7 @@ function createIncidentCard(
 		</a>
 	`;
 
+	card.prepend(incidentThumbnail(incident));
 	return card;
 }
 
