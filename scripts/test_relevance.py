@@ -25,6 +25,7 @@ class ReviewTests(unittest.TestCase):
         self.assertTrue(relevant("Three detained in Beijing", "<p>Police targeted a pastor.</p>"))
         self.assertFalse(relevant("Authorities arrest a suspect", "x" * 610 + " Christian charity"))
 
+    @patch("collect.fetch_image", new=lambda url: None)
     @patch("collect.feedparser.parse")
     def test_feed(self, parse):
         titles = ["Suspect arrested for theft", "Prayer event for jailed Christians",
@@ -38,6 +39,7 @@ class ReviewTests(unittest.TestCase):
 
 
 class AdditionalFeedTests(unittest.TestCase):
+    @patch("collect.fetch_image", new=lambda url: None)
     @patch("collect.feedparser.parse")
     def test_feed_locations_and_repeat_runs(self, parse):
         sources = {s["name"]: s for s in collect.load_yaml(collect.SOURCES_FILE)["sources"]}
