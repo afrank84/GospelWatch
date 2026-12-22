@@ -1,1 +1,103 @@
-[]
+[
+  {
+    "country": "China",
+    "incident_count": 148,
+    "total_severity": 822,
+    "max_severity": 18,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 5,
+      "arrest": 118
+    }
+  },
+  {
+    "country": "Unknown",
+    "incident_count": 41,
+    "total_severity": 384,
+    "max_severity": 28,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 23,
+      "arrest": 14,
+      "extremism": 4
+    }
+  },
+  {
+    "country": "Nigeria",
+    "incident_count": 22,
+    "total_severity": 258,
+    "max_severity": 24,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 15,
+      "arrest": 3,
+      "extremism": 10
+    }
+  },
+  {
+    "country": "Congo",
+    "incident_count": 14,
+    "total_severity": 196,
+    "max_severity": 30,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 11,
+      "extremism": 6
+    }
+  },
+  {
+    "country": "Sudan",
+    "incident_count": 8,
+    "total_severity": 94,
+    "max_severity": 20,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 8,
+      "arrest": 1
+    }
+  },
+  {
+    "country": "Pakistan",
+    "incident_count": 8,
+    "total_severity": 70,
+    "max_severity": 20,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 4,
+      "arrest": 4
+    }
+  },
+  {
+    "country": "Kenya",
+    "incident_count": 7,
+    "total_severity": 62,
+    "max_severity": 20,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 4,
+      "extremism": 2
+    }
+  },
+  {
+    "country": "India",
+    "incident_count": 5,
+    "total_severity": 34,
+    "max_severity": 10,
+    "risk_level": "critical",
+    "tags": {
+      "killing": 2,
+      "arrest": 1,
+      "extremism": 1
+    }
+  },
+  {
+    "country": "Iran",
+    "incident_count": 1,
+    "total_severity": 10,
+    "max_severity": 10,
+    "risk_level": "medium",
+    "tags": {
+      "killing": 1
+    }
+  }
+]
